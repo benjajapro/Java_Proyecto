@@ -8,11 +8,11 @@ public abstract class ReservaFoto implements Resumible {
     private Cliente cliente;
 
     public ReservaFoto(String codigo, String descripcion, int cantSesiones, String estado, Cliente cliente) {
-        this.codigo = codigo;
-        this.descripcion = descripcion;
-        this.cantSesiones = cantSesiones;
-        this.estado = estado;
-        this.cliente = cliente;
+        setCodigo(codigo);
+        setDescripcion(descripcion);
+        setCantSesiones(cantSesiones);
+        setEstado(estado);
+        setCliente(cliente); // validados
     }
 
     public String getCodigo() {
@@ -31,7 +31,10 @@ public abstract class ReservaFoto implements Resumible {
     }
 
     public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+        if (descripcion == null || descripcion.isBlank()){
+            throw new IllegalArgumentException("Descripcion no debe estar vacia");
+        }
+        this.descripcion = descripcion.trim(); // validación descripción
     }
 
     public int getCantSesiones() {
@@ -39,7 +42,10 @@ public abstract class ReservaFoto implements Resumible {
     }
 
     public void setCantSesiones(int cantSesiones) {
-        this.cantSesiones = cantSesiones;
+        if (cantSesiones < 1 || cantSesiones > 100){
+            throw new IllegalArgumentException("Sesiones debe estar entre 1 y 100");
+        }
+        this.cantSesiones = cantSesiones; // validación sesiones
     }
 
     public String getEstado() {
@@ -58,7 +64,7 @@ public abstract class ReservaFoto implements Resumible {
         } else if (limpio.equalsIgnoreCase("Finalizada")) {
             this.estado = "Finalizada";
         } else {
-            throw new IllegalArgumentException("Estado debe ser Pendiente, en proceso o finalizada");
+            throw new IllegalArgumentException("Estado debe ser Pendiente, En proceso o Finalizada");
         }
     }
 
@@ -67,7 +73,10 @@ public abstract class ReservaFoto implements Resumible {
     }
 
     public void setCliente(Cliente cliente) {
-        this.cliente = cliente;
+        if (cliente == null) {
+            throw new IllegalArgumentException("Cliente no puede estar vacio");
+        }
+        this.cliente = cliente; // validación cliente
     }
 
     public abstract int calcularValor();
