@@ -6,20 +6,34 @@ public class Retrato extends ReservaFoto {
 
     public Retrato(String codigo, String descripcion, int cantSesiones, String estado, Cliente cliente, String locacion, int cantPersona){
         super(codigo,descripcion,cantSesiones,estado,cliente);
-        this.locacion = locacion;
-        this.cantPersona = cantPersona;
+        setLocacion(locacion);
+        setCantPersona(cantPersona); // validados
     }
     public String getLocacion(){
         return locacion;
     }
-    public void setLocation(String locacion){
-        this.locacion = locacion;
-    }
+    public void setLocacion(String locacion){
+        if (locacion == null || locacion.isBlank()){
+           throw new IllegalArgumentException("Locación no puede estar vacia");
+        }
+        String limpio = locacion.trim();
+        if (limpio.equalsIgnoreCase("Estudio")){
+            this.locacion = "Estudio";
+        } else if (limpio.equalsIgnoreCase("Exterior")){
+            this.locacion = "Exterior";
+        } else {
+            throw new IllegalArgumentException("Locación debe ser Estudio o Exterior");
+        }
+    } // validación locación
+
     public int getCantPersona(){
         return cantPersona;
     }
     public void setCantPersona(int cantPersona){
-        this.cantPersona = cantPersona;
+        if (cantPersona < 1){
+            throw new IllegalArgumentException("La cantidad de personas debe ser de almenos 1");
+        }
+        this.cantPersona = cantPersona; // validación cant personas
     }
     @Override
     public int calcularValor(){

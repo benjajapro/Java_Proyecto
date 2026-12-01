@@ -7,14 +7,18 @@ public class Producto extends ReservaFoto {
     public Producto(String codigo, String descripcion, int cantSesiones, String estado, Cliente cliente,
                     int cantProductos, boolean requiereEdicion) {
         super(codigo, descripcion, cantSesiones, estado, cliente);
-        this.cantProductos = cantProductos;
-        this.requiereEdicion = requiereEdicion;
+        setCantProductos(cantProductos);
+        setRequiereEdicion(requiereEdicion); // validados
     }
+
     public int getCantProductos(){
         return cantProductos;
     }
     public void setCantProductos(int cantProductos){
-        this.cantProductos = cantProductos;
+        if (cantProductos < 1){
+            throw new IllegalArgumentException("Cantidad de productos debe ser almenos 1");
+        }
+        this.cantProductos = cantProductos; // validacion de cantProductos
     }
     public boolean isRequiereEdicion(){
         return requiereEdicion;
@@ -36,6 +40,6 @@ public class Producto extends ReservaFoto {
     @Override
     public String obtenerResumen(){
         String edicionTexto = requiereEdicion ? "Con Edicion" : "Sin edicion";
-        return getCodigo() + " | Producto (" + cantProductos + "Unid.," + edicionTexto + ") - Estado: " + getEstado();
+        return getCodigo() + " | Producto (" + cantProductos + " unid.," + edicionTexto + ") - Estado: " + getEstado();
     }
 }
