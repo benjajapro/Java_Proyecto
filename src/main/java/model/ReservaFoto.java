@@ -1,0 +1,77 @@
+package model;
+
+public abstract class ReservaFoto implements Resumible {
+    private String codigo;
+    private String descripcion;
+    private int cantSesiones;
+    private String estado;
+    private Cliente cliente;
+
+    public ReservaFoto(String codigo, String descripcion, int cantSesiones, String estado, Cliente cliente) {
+        this.codigo = codigo;
+        this.descripcion = descripcion;
+        this.cantSesiones = cantSesiones;
+        this.estado = estado;
+        this.cliente = cliente;
+    }
+
+    public String getCodigo() {
+        return codigo;
+    }
+
+    private void setCodigo(String codigo) {
+        if (codigo == null || !codigo.matches("FOT-\\d{4}")){
+            throw new IllegalArgumentException("Código debe tener formato FOT-XXXX");
+        }
+        this.codigo = codigo;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public int getCantSesiones() {
+        return cantSesiones;
+    }
+
+    public void setCantSesiones(int cantSesiones) {
+        this.cantSesiones = cantSesiones;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+
+    public void setEstado(String estado) {
+        if (estado == null || estado.isBlank()) {
+            throw new IllegalArgumentException("Estado no puede venir vacio");
+        }
+        String limpio = estado.trim();
+        if (limpio.equalsIgnoreCase("Pendiente")) {
+            this.estado = "Pendiente";
+        } else if (limpio.equalsIgnoreCase("En proceso")) {
+            this.estado = "En proceso";
+        } else if (limpio.equalsIgnoreCase("Finalizada")) {
+            this.estado = "Finalizada";
+        } else {
+            throw new IllegalArgumentException("Estado debe ser Pendiente, en proceso o finalizada");
+        }
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
+    public abstract int calcularValor();
+
+    public abstract String getTipo();
+
+}
