@@ -1,5 +1,6 @@
 package dao;
 
+import database.ConexionBD;
 import model.Cliente;
 import model.Producto;
 import model.ReservaFoto;

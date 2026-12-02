@@ -1,3 +1,17 @@
+-- Creación de usuario
+CREATE DATABASE IF NOT EXISTS fotolumen
+  CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+CREATE USER IF NOT EXISTS 'examen_java'@'localhost'
+  IDENTIFIED BY 'duoc2026';
+
+GRANT SELECT, INSERT, UPDATE, DELETE
+      ON fotolumen.*
+          TO 'examen_java'@'localhost';
+
+SHOW GRANTS FOR 'examen_java'@'localhost';
+
+
 CREATE DATABASE IF NOT EXISTS fotolumen;
 USE fotolumen;
 
