@@ -27,9 +27,9 @@ CREATE TABLE reserva_foto (
 
 -- Datos de prueba inicial
 INSERT INTO cliente (codigo, nombre, correo) VALUES
-('CLI-001', 'Camila Soto', 'camila.soto@email.cl'),
-('CLI-002', 'Miles Morales', 'Miles.morales@email.cl');
+('ENT-0001', 'Camila Soto', 'camila.soto@email.cl'),
+('ENT-0002', 'Miles Morales', 'Miles.morales@email.cl');
 
 INSERT INTO reserva_foto (codigo, tipo, descripcion, cant_sesiones, estado, cliente_codigo, locacion, cant_personas, cant_productos, requiere_edicion) VALUES
-('FOT-0001', 'Retrato', 'Sesión familiar en parque', 2, 'Pendiente', 'CLI-001', 'Exterior', 4, NULL, NULL),
-('FOT-0002', 'Producto', 'Catálogo zapatillas deportivas', 1, 'En proceso', 'CLI-002', NULL, NULL, 15, TRUE);
+('FOT-0001', 'Retrato', 'Sesión familiar en parque', 2, 'Pendiente', 'ENT-0001', 'Exterior', 4, NULL, NULL),
+('FOT-0002', 'Producto', 'Catálogo zapatillas deportivas', 1, 'En proceso', 'ENT-0002', NULL, NULL, 15, TRUE);
