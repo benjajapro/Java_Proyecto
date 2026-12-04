@@ -5,6 +5,7 @@ import dao.PersistenciaException;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import model.Cliente;
@@ -18,7 +19,6 @@ public class MainController {
     private final ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
     private final ObservableList<ReservaFoto> listaReservas = FXCollections.observableArrayList();
 
-    //  Pestaña Clientes:
     @FXML public TextField txtClienteCodigo;
     @FXML public TextField txtClienteNombre;
     @FXML public TextField txtClienteCorreo;
@@ -27,7 +27,6 @@ public class MainController {
     @FXML public TableColumn<Cliente, String> colClienteNombre;
     @FXML public TableColumn<Cliente, String> colClienteCorreo;
 
-    // Pestaña Reservas:
     @FXML public TextField txtReservaCodigo;
     @FXML public ComboBox<String> cmbReservaTipo;
     @FXML public ComboBox<Cliente> cmbReservaCliente;
@@ -46,13 +45,21 @@ public class MainController {
     @FXML public TableColumn<ReservaFoto, String> colReservaEstado;
     @FXML public TableColumn<ReservaFoto, String> colReservaCliente;
     @FXML public TableColumn<ReservaFoto, String> colReservaDetalle;
+    @FXML public TableColumn<ReservaFoto, String> colReservaValor;
 
     @FXML public Label lblEstado;
+
+    @FXML public TextField txtBuscarReserva;
+    private FilteredList<ReservaFoto> listaReservasFiltradas;
 
     @FXML
     public void initialize() {
         configurarTablaClientes();
         configurarTablaReservas();
+
+        listaReservasFiltradas = new FilteredList<>(listaReservas, r -> true);
+        tblReservas.setItems(listaReservasFiltradas);
+        configurarBuscadorReservas();
 
         cmbReservaTipo.setItems(FXCollections.observableArrayList("Retrato", "Producto"));
         cmbReservaTipo.getSelectionModel().selectFirst();
@@ -79,18 +86,28 @@ public class MainController {
         colReservaSesiones.setCellValueFactory(data -> new SimpleStringProperty(String.valueOf(data.getValue().getCantSesiones())));
         colReservaEstado.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getEstado()));
         colReservaCliente.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getCliente().getNombre()));
-        colReservaDetalle.setCellValueFactory(data -> {
-            ReservaFoto r = data.getValue();
-            if (r instanceof Retrato) {
-                Retrato ret = (Retrato) r;
-                return new SimpleStringProperty(ret.getLocacion() + " (" + ret.getCantPersona() + " pers.)");
-            } else if (r instanceof Producto) {
-                Producto prod = (Producto) r;
-                return new SimpleStringProperty(prod.getCantProductos() + " prod. | Edición: " + (prod.isRequiereEdicion() ? "Sí" : "No"));
-            }
-            return new SimpleStringProperty("-");
+
+        colReservaDetalle.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().obtenerResumen()));
+        colReservaValor.setCellValueFactory(data -> {
+            int valor = data.getValue().calcularValor();
+            return new SimpleStringProperty("$" + String.format("%,d", valor));
         });
+
         tblReservas.setItems(listaReservas);
+    }
+
+    private void configurarBuscadorReservas() {
+        txtBuscarReserva.textProperty().addListener((obs, valorAnterior, textoNuevo) -> {
+            String filtro = (textoNuevo == null) ? "" : textoNuevo.toLowerCase().trim();
+            listaReservasFiltradas.setPredicate(reserva -> {
+                if (filtro.isEmpty()) {
+                    return true;
+                }
+                boolean porCodigo = reserva.getCodigo().toLowerCase().contains(filtro);
+                boolean porCliente = reserva.getCliente().getNombre().toLowerCase().contains(filtro);
+                return porCodigo || porCliente;
+            });
+        });
     }
 
     private void cargarClientes() {
@@ -110,7 +127,6 @@ public class MainController {
         }
     }
 
-    // Acciones Clintes:
     @FXML
     public void handleGuardarCliente() {
         try {
@@ -143,7 +159,6 @@ public class MainController {
         cargarClientes();
     }
 
-    // Acciones Reservas
     @FXML
     public void handleCambioTipoReserva() {
         boolean esRetrato = "Retrato".equals(cmbReservaTipo.getValue());

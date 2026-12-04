@@ -21,7 +21,6 @@
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
 
-            <!-- PESTAÑA 1: CLIENTES -->
             <Tab text="Gestión de Clientes">
                 <VBox spacing="14.0">
                     <padding>
@@ -72,7 +71,6 @@
                 </VBox>
             </Tab>
 
-            <!-- PESTAÑA 2: RESERVAS -->
             <Tab text="Reservas Fotográficas">
                 <VBox spacing="12.0">
                     <padding>
@@ -129,24 +127,27 @@
                     </TitledPane>
 
                     <HBox spacing="10.0" alignment="CENTER_LEFT">
-                        <Label text="Cambiar estado de reserva seleccionada:" style="-fx-font-weight: bold;"/>
-                        <ComboBox fx:id="cmbNuevoEstado" prefWidth="150.0"/>
+                        <Label text="Buscar:" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="txtBuscarReserva" promptText="Código (FOT-XXXX) o cliente..." prefWidth="230.0"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="Estado:"/>
+                        <ComboBox fx:id="cmbNuevoEstado" prefWidth="135.0"/>
                         <Button text="Actualizar Estado" onAction="#handleCambiarEstado"/>
                         <Button text="Eliminar Seleccionada" onAction="#handleEliminarReserva"
                                 style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
-                        <Region HBox.hgrow="ALWAYS"/>
                         <Button text="Refrescar" onAction="#handleRefrescarReservas"/>
                     </HBox>
 
                     <TableView fx:id="tblReservas" VBox.vgrow="ALWAYS">
                         <columns>
-                            <TableColumn fx:id="colReservaCodigo" text="Código" prefWidth="100.0"/>
-                            <TableColumn fx:id="colReservaTipo" text="Tipo" prefWidth="90.0"/>
-                            <TableColumn fx:id="colReservaDescripcion" text="Descripción" prefWidth="250.0"/>
-                            <TableColumn fx:id="colReservaSesiones" text="Sesiones" prefWidth="80.0"/>
-                            <TableColumn fx:id="colReservaEstado" text="Estado" prefWidth="110.0"/>
-                            <TableColumn fx:id="colReservaCliente" text="Cliente" prefWidth="140.0"/>
-                            <TableColumn fx:id="colReservaDetalle" text="Detalle Específico" prefWidth="150.0"/>
+                            <TableColumn fx:id="colReservaCodigo" text="Código" prefWidth="90.0"/>
+                            <TableColumn fx:id="colReservaTipo" text="Tipo" prefWidth="80.0"/>
+                            <TableColumn fx:id="colReservaDescripcion" text="Descripción" prefWidth="175.0"/>
+                            <TableColumn fx:id="colReservaSesiones" text="Sesiones" prefWidth="70.0"/>
+                            <TableColumn fx:id="colReservaEstado" text="Estado" prefWidth="95.0"/>
+                            <TableColumn fx:id="colReservaCliente" text="Cliente" prefWidth="130.0"/>
+                            <TableColumn fx:id="colReservaDetalle" text="Detalle Específico" prefWidth="165.0"/>
+                            <TableColumn fx:id="colReservaValor" text="Valor Total" prefWidth="105.0"/>
                         </columns>
                     </TableView>
                 </VBox>
