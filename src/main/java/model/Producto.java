@@ -8,7 +8,7 @@ public class Producto extends ReservaFoto {
                     int cantProductos, boolean requiereEdicion) {
         super(codigo, descripcion, cantSesiones, estado, cliente);
         setCantProductos(cantProductos);
-        setRequiereEdicion(requiereEdicion); // validados
+        setRequiereEdicion(requiereEdicion);
     }
 
     public int getCantProductos(){
@@ -18,7 +18,7 @@ public class Producto extends ReservaFoto {
         if (cantProductos < 1){
             throw new IllegalArgumentException("Cantidad de productos debe ser almenos 1");
         }
-        this.cantProductos = cantProductos; // validacion de cantProductos
+        this.cantProductos = cantProductos;
     }
     public boolean isRequiereEdicion(){
         return requiereEdicion;

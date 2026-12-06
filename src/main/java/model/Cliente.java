@@ -8,7 +8,7 @@ public class Cliente {
     public Cliente(String codigo, String nombre, String correo) {
         setCodigo(codigo);
         setNombre(nombre);
-        setCorreo(correo); // validados
+        setCorreo(correo);
     }
 
     public String getCodigo() {
@@ -19,7 +19,7 @@ public class Cliente {
         if (codigo == null || !codigo.matches("ENT-\\d{4}")){
             throw new IllegalArgumentException("Código debe tener formato ENT-XXXX");
         }
-        this.codigo = codigo; // Validación código y cambio a private para evitar modificarlo
+        this.codigo = codigo;
     }
 
     public String getNombre() {
@@ -30,7 +30,7 @@ public class Cliente {
         if (nombre == null || nombre.isBlank()){
             throw new IllegalArgumentException("Nombre no puede estar vacio");
         }
-        this.nombre = nombre.trim(); // Validación de nombre
+        this.nombre = nombre.trim();
     }
 
     public String getCorreo() {
@@ -41,7 +41,7 @@ public class Cliente {
         if (correo == null || correo.isBlank() || !correo.contains("@") || !correo.contains(".")) {
             throw new IllegalArgumentException("El correo no puede estar vacío y debe contener '@' y '.'");
         }
-        this.correo = correo.trim(); // Validación de correo
+        this.correo = correo.trim();
     }
 
     @Override

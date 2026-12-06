@@ -33,7 +33,7 @@ public class Retrato extends ReservaFoto {
         if (cantPersona < 1){
             throw new IllegalArgumentException("La cantidad de personas debe ser de almenos 1");
         }
-        this.cantPersona = cantPersona; // validación cant personas
+        this.cantPersona = cantPersona;
     }
     @Override
     public int calcularValor(){

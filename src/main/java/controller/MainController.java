@@ -131,7 +131,7 @@ public class MainController {
     public void handleGuardarCliente() {
         try {
             Cliente nuevo = new Cliente(
-                    txtClienteCodigo.getText().trim(),
+                    txtClienteCodigo.getText().trim().toUpperCase(),
                     txtClienteNombre.getText().trim(),
                     txtClienteCorreo.getText().trim()
             );
@@ -171,7 +171,7 @@ public class MainController {
     @FXML
     public void handleGuardarReserva() {
         try {
-            String codigo = txtReservaCodigo.getText().trim();
+            String codigo = txtReservaCodigo.getText().trim().toUpperCase();
             String tipo = cmbReservaTipo.getValue();
             Cliente cliente = cmbReservaCliente.getValue();
             String descripcion = txtReservaDescripcion.getText().trim();

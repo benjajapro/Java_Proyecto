@@ -12,7 +12,7 @@ public abstract class ReservaFoto implements Resumible {
         setDescripcion(descripcion);
         setCantSesiones(cantSesiones);
         setEstado(estado);
-        setCliente(cliente); // validados
+        setCliente(cliente);
     }
 
     public String getCodigo() {
@@ -34,7 +34,7 @@ public abstract class ReservaFoto implements Resumible {
         if (descripcion == null || descripcion.isBlank()){
             throw new IllegalArgumentException("Descripcion no debe estar vacia");
         }
-        this.descripcion = descripcion.trim(); // validación descripción
+        this.descripcion = descripcion.trim();
     }
 
     public int getCantSesiones() {
@@ -45,7 +45,7 @@ public abstract class ReservaFoto implements Resumible {
         if (cantSesiones < 1 || cantSesiones > 100){
             throw new IllegalArgumentException("Sesiones debe estar entre 1 y 100");
         }
-        this.cantSesiones = cantSesiones; // validación sesiones
+        this.cantSesiones = cantSesiones;
     }
 
     public String getEstado() {
@@ -76,7 +76,7 @@ public abstract class ReservaFoto implements Resumible {
         if (cliente == null) {
             throw new IllegalArgumentException("Cliente no puede estar vacio");
         }
-        this.cliente = cliente; // validación cliente
+        this.cliente = cliente;
     }
 
     public abstract int calcularValor();
