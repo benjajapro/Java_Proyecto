@@ -93,6 +93,24 @@ public class MainController {
             return new SimpleStringProperty("$" + String.format("%,d", valor));
         });
 
+        tblReservas.setRowFactory(tv -> new TableRow<ReservaFoto>() {
+            @Override
+            protected void updateItem(ReservaFoto reserva, boolean empty) {
+                super.updateItem(reserva, empty);
+                getStyleClass().removeAll("fila-pendiente", "fila-proceso", "fila-finalizada");
+
+                if (!empty && reserva != null) {
+                    if ("Pendiente".equalsIgnoreCase(reserva.getEstado())) {
+                        getStyleClass().add("fila-pendiente");
+                    } else if ("En proceso".equalsIgnoreCase(reserva.getEstado())) {
+                        getStyleClass().add("fila-proceso");
+                    } else if ("Finalizada".equalsIgnoreCase(reserva.getEstado())) {
+                        getStyleClass().add("fila-finalizada");
+                    }
+                }
+            }
+        });
+
         tblReservas.setItems(listaReservas);
     }
 

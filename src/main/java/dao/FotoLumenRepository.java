@@ -29,10 +29,21 @@ public class FotoLumenRepository {
         return reservaDAO.listarTodas();
     }
 
-    public void registrarReserva(ReservaFoto reserva){
-        if (reservaDAO.buscarPorCodigo(reserva.getCodigo()) != null){
+    public void registrarReserva(ReservaFoto reserva) {
+        if (reservaDAO.buscarPorCodigo(reserva.getCodigo()) != null) {
             throw new IllegalArgumentException("Ya existe una reserva con ese codigo");
         }
+
+        int contador = 0;
+        for (ReservaFoto r : reservaDAO.listarTodas()) {
+            if (r.getCliente().getCodigo().equals(reserva.getCliente().getCodigo())) {
+                contador++;
+            }
+        }
+        if (contador >= 5) {
+            throw new IllegalArgumentException("Este cliente ya alcanzó el máximo de 5 solicitudes permitidas.");
+        }
+
         reservaDAO.insertar(reserva);
     }
 

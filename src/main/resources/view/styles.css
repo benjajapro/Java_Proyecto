@@ -4,7 +4,6 @@
     -fx-background-color: #f8fafc;
 }
 
-/* Encabezado superior */
 .header-banner {
     -fx-background-color: #1e293b;
     -fx-padding: 14 20 14 20;
@@ -21,7 +20,6 @@
     -fx-font-size: 12px;
 }
 
-/* Títulos y etiquetas destacadas */
 .section-title {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
@@ -44,7 +42,6 @@
     -fx-border-color: #cbd5e1;
 }
 
-/* Botones y efectos al pasar el mouse */
 .button {
     -fx-background-radius: 5;
     -fx-padding: 6 14 6 14;
@@ -90,7 +87,6 @@
     -fx-background-color: #cbd5e1;
 }
 
-/* Tablas */
 .table-view {
     -fx-border-color: #cbd5e1;
     -fx-border-radius: 4;
@@ -105,10 +101,21 @@
     -fx-text-fill: #1e293b;
 }
 
-/* Barra inferior de estado */
 .status-bar {
     -fx-background-color: #f1f5f9;
     -fx-padding: 8 20 8 20;
     -fx-border-color: #cbd5e1;
     -fx-border-width: 1 0 0 0;
+}
+
+.fila-pendiente {
+    -fx-background: #fef9c3;
+}
+
+.fila-proceso {
+    -fx-background: #dbeafe;
+}
+
+.fila-finalizada {
+    -fx-background: #dcfce7;
 }
