@@ -106,3 +106,7 @@ CREATE TABLE reserva_foto (
     requiere_edicion BOOLEAN NULL,
     FOREIGN KEY (cliente_codigo) REFERENCES cliente(codigo)
 );
+````
+## Configuración de la base de datos
+
+![Diagrama de Clases FotoLumen](docs/diagrama-clases.png)
